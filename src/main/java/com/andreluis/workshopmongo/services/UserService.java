@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.andreluis.workshopmongo.domain.User;
 import com.andreluis.workshopmongo.repository.UserRepository;
+import com.andreluis.workshopmongo.services.exception.ObjectNotFoundException;
 
 @Service
 public class UserService {
@@ -17,5 +18,13 @@ public class UserService {
 
     public List<User> findAll() {
         return repo.findAll();
+    }
+
+    public User findById(String id) {
+        User user = repo.findById(id)
+                .orElseThrow(() -> new ObjectNotFoundException(
+                        "Objeto não encontrado. Id: " + id));
+
+        return user;
     }
 }
